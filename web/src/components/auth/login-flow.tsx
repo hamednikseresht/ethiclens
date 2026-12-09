@@ -137,6 +137,7 @@ export function LoginFlow() {
                 email={email}
                 minutes={expiresIn}
                 setError={setError}
+                onBack={() => { setError(''); setView('forgot'); }}
                 onDone={() => {
                   setNotice('رمز تازه ثبت شد. حالا وارد شوید.');
                   setView('login');
@@ -408,13 +409,13 @@ function ForgotForm({ busy, setBusy, setError, onLogin, onSent }: Shared & { onL
         {busy ? 'در حال ارسال…' : 'ارسال کد'}
       </Button>
       <button type="button" onClick={onLogin} className="text-muted-foreground hover:text-foreground flex w-full items-center justify-center gap-1 pt-1 text-xs">
-        <ArrowRight className="size-3.5 rtl:rotate-180" /> بازگشت به ورود
+        <ArrowRight className="size-3.5" /> بازگشت به ورود
       </button>
     </form>
   );
 }
 
-function ResetForm({ email, minutes, setError, onDone }: { email: string; minutes: number | null; setError: (s: string) => void; onDone: () => void }) {
+function ResetForm({ email, minutes, setError, onBack, onDone }: { email: string; minutes: number | null; setError: (s: string) => void; onBack: () => void; onDone: () => void }) {
   const [code, setCode] = useState('');
   const [pass, setPass] = useState('');
   const [busy, setBusy] = useState(false);
@@ -437,7 +438,7 @@ function ResetForm({ email, minutes, setError, onDone }: { email: string; minute
   return (
     <form onSubmit={submit} className="space-y-5">
       <p className="text-center text-sm leading-loose">
-        کد فرستاده‌شده به <span dir="ltr" className="inline-block font-bold">{email}</span> و رمز تازه را وارد کنید.
+        کد فرستاده‌شده به <bdi dir="ltr" className="my-1 block break-all font-bold">{email}</bdi> و رمز تازه را وارد کنید.
         {minutes && <span className="text-muted-foreground mt-1 block text-xs">کد تا {minutes.toLocaleString('fa-IR')} دقیقه معتبر است.</span>}
       </p>
       <CodeInput value={code} onChange={setCode} disabled={busy} autoFocus />
@@ -447,6 +448,13 @@ function ResetForm({ email, minutes, setError, onDone }: { email: string; minute
       <Button type="submit" className="w-full" disabled={busy || code.length !== 6 || pass.length < 8}>
         {busy ? 'در حال ثبت…' : 'ثبت رمز تازه'}
       </Button>
+      {/* Without this the step is a dead end: a mistyped address or a code
+          that never arrived meant reloading the page. Going back and sending
+          again is also how a new code is requested. */}
+      <button type="button" onClick={onBack} disabled={busy}
+              className="text-muted-foreground hover:text-foreground flex h-11 w-full items-center justify-center text-xs">
+        کد نرسید یا ایمیل اشتباه است؟ دوباره بفرستید
+      </button>
     </form>
   );
 }
