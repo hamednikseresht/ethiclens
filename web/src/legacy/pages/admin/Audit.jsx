@@ -94,7 +94,7 @@ function Event({ event }) {
 
       <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[10.5px] text-text-5">
         {event.email && <span className="ltr">{event.email}</span>}
-        {event.ip && <span className="ltr">· {event.ip}</span>}
+        {event.ip && <><span aria-hidden="true">·</span><bdi dir="ltr">{event.ip}</bdi></>}
       </div>
 
       {open && detail && (
@@ -122,5 +122,5 @@ function parse(raw) {
  */
 function stamp(sqlDate) {
   if (!sqlDate) return '';
-  return String(sqlDate).replace('T', ' ').slice(0, 16);
+  return fa(String(sqlDate).replace('T', ' ').slice(0, 16));
 }

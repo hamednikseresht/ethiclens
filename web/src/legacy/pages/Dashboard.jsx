@@ -101,7 +101,7 @@ export default function Dashboard({ user }) {
               <Stat label="بازنگری‌شده" value={fa(stats.reflected)} />
               <Stat label="نشان‌شده" value={fa(stats.favorites)} />
               <Stat label="امروز" value={todayLabel(stats)} />
-              <Stat label="میانگین زمان" value={faDuration((stats.avgMs || 0) / 1000)} />
+              <div className="col-span-3"><Stat label="میانگین زمان" value={faDuration((stats.avgMs || 0) / 1000)} /></div>
             </div>
           </section>
 

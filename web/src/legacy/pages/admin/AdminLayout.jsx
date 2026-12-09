@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { NavLink, useNavigate } from '@legacy/lib/router';
+import { useEffect, useRef } from 'react';
+import { NavLink, useLocation, useNavigate } from '@legacy/lib/router';
 import { useApp } from '@legacy/components/AppFrame';
 
 /**
@@ -34,6 +34,15 @@ export default function AdminLayout({ children }) {
   const { user } = useApp();
   const navigate = useNavigate();
   const isAdmin = user?.role === 'admin';
+  const strip = useRef(null);
+  const location = useLocation();
+
+  // The strip scrolls sideways, so the current section can start off-screen.
+  // Bring it into view whenever the route changes.
+  useEffect(() => {
+    const on = strip.current?.querySelector('[aria-current="page"]');
+    on?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }, [location.pathname, isAdmin]);
 
   // Mirrors the server's requireAdmin. Without it a non-admin sees a shell of
   // empty sections whose every request comes back 403.
@@ -48,7 +57,7 @@ export default function AdminLayout({ children }) {
 
       <nav className="sticky z-10 mt-4 border-y border-border bg-background/95 backdrop-blur"
            style={{ top: 'calc(56px + env(safe-area-inset-top, 0px))' }}>
-        <div className="mx-auto flex max-w-xl md:max-w-4xl overflow-x-auto px-5 py-2
+        <div ref={strip} className="mx-auto flex max-w-xl md:max-w-4xl overflow-x-auto px-5 py-2
                         [-ms-overflow-style:none] [scrollbar-width:none]
                         [&::-webkit-scrollbar]:hidden">
           <div className="inline-flex h-10 min-w-max items-center rounded-lg bg-muted p-1">
