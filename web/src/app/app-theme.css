@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Signed-in app theme.
+
+   The app's screens were written against a set of semantic names (text-text-2,
+   bg-subtle, primary-soft, ok/warn/destructive and their soft pairs, school
+   colours). This maps each of them onto the new neutral palette in
+   globals.css, so one set of tokens drives both the public pages and the app.
+   ========================================================================== */
+
+@theme inline {
+  --color-subtle: hsl(var(--muted));
+  --color-border-strong: hsl(var(--foreground) / 0.2);
+  --color-text-2: hsl(var(--foreground) / 0.88);
+  --color-text-3: hsl(var(--muted-foreground));
+  --color-text-4: hsl(var(--muted-foreground) / 0.85);
+  --color-text-5: hsl(var(--muted-foreground) / 0.7);
+  --color-primary-soft: hsl(var(--muted));
+  --color-primary-hover: hsl(var(--primary) / 0.9);
+  --color-accent-soft: hsl(var(--muted));
+  --color-ink: hsl(var(--primary));
+  --color-ink-2: hsl(var(--primary));
+
+  --color-destructive-soft: hsl(var(--destructive) / 0.1);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+
+  --color-school-virtue: #7c3aed;
+  --color-school-deontology: #2563eb;
+  --color-school-utilitarian: #0d9488;
+  --color-school-commongood: #0891b2;
+  --color-school-contractual: #ea580c;
+  --color-school-care: #db2777;
+  --color-school-existential: #65a30d;
+  --color-school-genealogy: #b45309;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+}
+
+:root {
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --ok: #047857;
+  --ok-soft: #ecfdf5;
+  --shadow-xs: 0 1px 2px rgb(9 9 11 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(9 9 11 / 0.05);
+  --shadow-md: 0 8px 24px rgb(9 9 11 / 0.06);
+  --shadow-lg: 0 16px 40px rgb(9 9 11 / 0.1);
+}
+.dark {
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.55);
+}
+.dark {
+  --warn: #fbbf24;
+  --warn-soft: #451a03;
+  --ok: #4ade80;
+  --ok-soft: #052e16;
+}
+
+@layer base {
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .nums { font-variant-numeric: tabular-nums; }
+  .display {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+  /* Was the gold accent. The neutral system has none, so emphasis is a
+     lighter weight of the foreground instead. */
+  .hl { color: hsl(var(--muted-foreground)); }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+}
+
+@layer components {
+  .chip {
+    @apply border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-150;
+  }
+  .chip-on {
+    @apply border-foreground bg-foreground text-background hover:bg-foreground hover:text-background;
+  }
+  .field-control {
+    @apply border-input bg-card placeholder:text-text-5 focus-visible:ring-ring flex h-11 w-full rounded-lg border px-3 py-2 text-base shadow-[var(--shadow-xs)] transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+/* Waiting-screen animation: the octagon is the product mark, drawn live while
+   an analysis runs, one vertex per lens as it reports. */
+@keyframes el-sweep { to { transform: rotate(360deg); } }
+@keyframes el-pulse { 0%, 100% { opacity: 0.35; transform: scale(0.82); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes el-pop { 0% { transform: scale(0); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes el-trace { to { stroke-dashoffset: 0; } }
+
+.el-sweep { animation: el-sweep 3.2s linear infinite; transform-origin: 100px 100px; }
+.el-pulse { animation: el-pulse 1.9s ease-in-out infinite; transform-origin: 100px 100px; }
+.el-vertex { transform-box: fill-box; transform-origin: center; }
+.el-vertex[data-done='true'] { animation: el-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.el-trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: el-trace 0.9s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .el-sweep, .el-pulse, .el-vertex[data-done='true'], .el-trace { animation: none; }
+  .el-trace { stroke-dashoffset: 0; }
+  .el-pulse { opacity: 0.7; }
+}
