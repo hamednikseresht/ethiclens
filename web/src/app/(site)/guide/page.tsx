@@ -173,10 +173,10 @@ export default async function GuidePage() {
                 </>
               )}
               {x.critique && (
-                <p className="mt-5 text-sm">
+                <div className="mt-5 text-sm">
                   <strong>نقطه کور: </strong>
                   <Markdown className="inline">{x.critique}</Markdown>
-                </p>
+                </div>
               )}
               {x.sources && (
                 <div className="text-muted-foreground mt-5 border-t pt-4 text-xs">
