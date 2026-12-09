@@ -9,8 +9,8 @@
   "id": "/app",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "categories": [
     "education",
     "productivity",
