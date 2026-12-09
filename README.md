@@ -348,6 +348,25 @@ PWA — no second codebase, and a website deploy updates it without review:
 
 ---
 
+## Attribution and licences
+
+The five-phase process and several of the lenses are adapted from the
+**Framework for Ethical Decision Making** of the Markkula Center for Applied
+Ethics, Santa Clara University
+(<https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/>).
+Ethic Lens is an independent project; it is not affiliated with or endorsed by
+the Center. The text is our own Persian rewrite, extended with further lenses.
+The credit appears in the site footer, the About page, the encyclopedia, the
+exported and published analyses and the sign-in page.
+
+**Permission status:** requested from the Center and still under discussion
+(see `NOTICE.md`). Keep the attribution, and do not describe
+the project as endorsed, until permission is confirmed in writing.
+
+Other components and their licences are listed in `NOTICE.md`.
+
+---
+
 ## Disclaimer
 
 Analyses are produced by a language model and can be wrong or incomplete.

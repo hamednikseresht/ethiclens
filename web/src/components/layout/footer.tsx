@@ -45,9 +45,21 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t py-5">
-        <p className="text-muted-foreground container text-xs">
-          این ابزار جایگزین مشاوره حقوقی، پزشکی یا روان‌شناختی نیست.
-        </p>
+        <div className="text-muted-foreground container space-y-2 text-xs leading-loose">
+          <p>
+            فرایند پنج‌فازی این ابزار برگرفته از «چارچوب تصمیم‌گیری اخلاقی»{' '}
+            <a
+              href="https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground underline underline-offset-4"
+            >
+              مرکز اخلاق کاربردی مارکولا، دانشگاه سانتا کلارا
+            </a>{' '}
+            است. دیدگاه اخلاق پروژه‌ای مستقل است و وابسته به آن مرکز نیست و از سوی آن تأیید نشده است.
+          </p>
+          <p>این ابزار جایگزین مشاوره حقوقی، پزشکی یا روان‌شناختی نیست.</p>
+        </div>
       </div>
     </footer>
   );
