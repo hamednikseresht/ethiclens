@@ -120,3 +120,39 @@
   .el-trace { stroke-dashoffset: 0; }
   .el-pulse { opacity: 0.7; }
 }
+
+/* ---- Waiting-screen quotation (components/QuoteStage) ------------------- */
+.q-stage { position: relative; }
+.q-mark {
+  display: block; height: 2.2rem; font-size: 4.5rem; line-height: 1;
+  color: var(--q); opacity: 0.18; font-family: Georgia, serif;
+  animation: q-mark-in 0.8s cubic-bezier(.2,.8,.2,1) both;
+}
+.q-word {
+  display: inline-block; opacity: 0;
+  animation: q-word-in 0.65s cubic-bezier(.2,.8,.2,1) both;
+}
+.q-rule {
+  display: block; height: 2px; width: 3.5rem; margin: 1rem auto 0;
+  background: var(--q); border-radius: 2px; transform: scaleX(0);
+  animation: q-rule-in 0.6s cubic-bezier(.2,.8,.2,1) both;
+}
+.q-cite { opacity: 0; animation: q-cite-in 0.6s ease-out both; }
+.q-out { animation: q-out 0.45s ease-in both; }
+.q-timer { height: 2px; width: 6rem; border-radius: 2px; background: hsl(var(--foreground) / 0.08); overflow: hidden; }
+.q-timer-fill {
+  display: block; height: 100%; width: 100%; background: var(--q); opacity: 0.55;
+  transform-origin: right; transform: scaleX(0);
+  animation: q-timer linear both;
+}
+@keyframes q-word-in { from { opacity: 0; transform: translateY(0.55em); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes q-mark-in { from { opacity: 0; transform: scale(0.6) translateY(8px); } to { opacity: 0.18; transform: none; } }
+@keyframes q-rule-in { to { transform: scaleX(1); } }
+@keyframes q-cite-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes q-out { to { opacity: 0; transform: translateY(-10px); filter: blur(6px); } }
+@keyframes q-timer { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .q-mark, .q-word, .q-rule, .q-cite, .q-out, .q-timer-fill { animation: none !important; opacity: 1; transform: none; filter: none; }
+  .q-mark { opacity: 0.18; }
+  .q-timer-fill { transform: scaleX(1); opacity: 0.2; }
+}

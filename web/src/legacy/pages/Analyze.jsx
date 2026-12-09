@@ -10,6 +10,7 @@ import { Alert } from '@legacy/components/ui/alert';
 import { Card, CardContent } from '@legacy/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@legacy/components/ui/select';
 import { quoteDeck } from '@legacy/lib/quotes';
+import QuoteStage from '@legacy/components/QuoteStage';
 import { ArrowLeft, ArrowRight, Compass, X, Check, RotateCcw } from 'lucide-react';
 import { fa, faDuration } from '@legacy/lib/fa';
 import { SAMPLE_DILEMMAS } from '@legacy/lib/samples';
@@ -406,19 +407,7 @@ function Waiting({ form, meta, onDone, onCancel, onError }) {
         )}
       </div>
 
-      {quote && (
-        <Card className="my-8 border-0 bg-transparent">
-          <CardContent className="space-y-4 p-0 text-center">
-            <blockquote className="display text-[26px] font-medium leading-relaxed text-foreground">
-              {quote.text}
-            </blockquote>
-            <cite className="block text-xs not-italic text-text-4">
-              <span className="font-bold">{quote.who}</span>
-              <span className="mt-0.5 block text-[11px] text-text-5">{quote.work}</span>
-            </cite>
-          </CardContent>
-        </Card>
-      )}
+      {quote && <QuoteStage quote={quote} interval={9000} />}
 
       <Button variant="ghost" className="mx-auto text-text-4" onClick={() => { controller.current?.abort(); onCancel?.(); }}>
         <X className="size-4" /> لغو تحلیل

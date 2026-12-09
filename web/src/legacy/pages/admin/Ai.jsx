@@ -74,12 +74,17 @@ function AddProvider({ presets, onDone }) {
   const [preset, setPreset] = useState(presets[0]?.key || 'custom');
   const chosen = presets.find(p => p.key === preset);
   const [form, setForm] = useState({ label: '', base_url: '', api_key: '' });
+  const [customId] = useState(() => Date.now().toString(36));
   const act = useAction(onDone);
 
   // The preset fills the two fields nobody should have to remember, and stops
   // filling them the moment either has been edited by hand.
   const effective = {
-    key: preset === 'custom' ? (form.label || '').toLowerCase().replace(/[^a-z0-9_-]/g, '') : preset,
+    // A custom service gets a key from its Latin letters; a Persian-only name
+    // has none, so it falls back to a generated one rather than failing.
+    key: preset === 'custom'
+      ? ((form.label || '').toLowerCase().replace(/[^a-z0-9_-]/g, '') || `custom-${customId}`)
+      : preset,
     label: form.label || chosen?.label || '',
     base_url: form.base_url || chosen?.base_url || ''
   };

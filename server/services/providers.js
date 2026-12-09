@@ -15,7 +15,7 @@ export const PRESETS = [
   { key: 'groq',       label: 'Groq',        base_url: 'https://api.groq.com/openai/v1',      hint: 'کلید با gsk_ شروع می‌شود' },
   { key: 'together',   label: 'Together AI', base_url: 'https://api.together.xyz/v1',         hint: '' },
   { key: 'deepseek',   label: 'DeepSeek',    base_url: 'https://api.deepseek.com/v1',         hint: '' },
-  { key: 'custom',     label: 'سرویس دلخواه', base_url: '',                                    hint: 'هر API سازگار با OpenAI' }
+  { key: 'custom',     label: 'سرویس دلخواه (سازگار با OpenAI SDK)', base_url: '',            hint: 'هر سرویس با رابط OpenAI: آدرس پایه (مثلاً https://host/v1) و کلید را وارد کنید' }
 ];
 
 export function listProviders() {
