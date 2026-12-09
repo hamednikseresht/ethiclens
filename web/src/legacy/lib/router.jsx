@@ -12,10 +12,10 @@ import { usePathname, useRouter, useSearchParams as useNextSearchParams } from '
 
 const BASE = '/app';
 
-// Addresses that live outside the signed-in app: the public encyclopedia is
-// the site's own page, and the admin panel is still served by Express.
+// Addresses that live outside the signed-in app: the public encyclopedia and
+// the published analyses are the site's own pages.
 const OUTSIDE = [/^\/guide(?:[/?#]|$)/, /^\/explore(?:[/?#]|$)/];
-const HARD = [/^\/app\/admin(?:[/?#]|$)/];
+const HARD = [];
 
 export function withBase(to) {
   if (typeof to !== 'string' || !to.startsWith('/')) return to;

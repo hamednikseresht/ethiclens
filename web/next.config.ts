@@ -16,10 +16,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: '/api/:path*', destination: `${API}/api/:path*` },
-      // The signed-in app is still the old SPA until a later phase.
-      // The admin panel is still the old bundle served by Express until phase 4.
-      { source: '/app/admin/:path*', destination: `${API}/app/admin/:path*` },
-      { source: '/app/admin', destination: `${API}/app/admin` },
       { source: '/explore', destination: `${API}/explore` },
     ];
   },
