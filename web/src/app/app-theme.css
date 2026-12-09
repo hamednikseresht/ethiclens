@@ -32,8 +32,8 @@
   --color-school-commongood: #0891b2;
   --color-school-contractual: #ea580c;
   --color-school-care: #db2777;
-  --color-school-existential: #65a30d;
-  --color-school-genealogy: #b45309;
+  --color-school-existential: #15803d;
+  --color-school-genealogy: #a16207;
 
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
@@ -43,10 +43,16 @@
 }
 
 :root {
-  --warn: #b45309;
-  --warn-soft: #fffbeb;
-  --ok: #047857;
-  --ok-soft: #ecfdf5;
+  /* Sunrise gold and fresh emerald. Text colors stay dark enough for 4.5:1
+     on their own soft fills; the brightness lives in the fills and edges. */
+  --warn: #8a4b08;
+  --warn-soft: #fff3c4;
+  --warn-edge: #f5b301;
+  --warn-grad: linear-gradient(135deg, #fff9db 0%, #ffe9a0 100%);
+  --ok: #046a43;
+  --ok-soft: #d7f7e3;
+  --ok-edge: #10b981;
+  --ok-grad: linear-gradient(135deg, #e6fbee 0%, #b9f2d1 100%);
   --shadow-xs: 0 1px 2px rgb(9 9 11 / 0.04);
   --shadow-sm: 0 1px 2px rgb(9 9 11 / 0.05);
   --shadow-md: 0 8px 24px rgb(9 9 11 / 0.06);
@@ -59,10 +65,27 @@
   --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.55);
 }
 .dark {
-  --warn: #fbbf24;
-  --warn-soft: #451a03;
-  --ok: #4ade80;
-  --ok-soft: #052e16;
+  --warn: #fcd34d;
+  --warn-soft: #3b2a05;
+  --warn-edge: #f5b301;
+  --warn-grad: linear-gradient(135deg, #3d2c06 0%, #2a1d04 100%);
+  --ok: #6ee7b7;
+  --ok-soft: #063b2a;
+  --ok-edge: #34d399;
+  --ok-grad: linear-gradient(135deg, #07402d 0%, #052e20 100%);
+}
+
+/* Soft status fills get a gradient and a bright edge so callouts and gate
+   chips read as warm / fresh instead of flat tinted boxes. */
+.bg-warn-soft {
+  background-image: var(--warn-grad);
+  border-color: color-mix(in srgb, var(--warn-edge) 55%, transparent);
+  box-shadow: inset -3px 0 0 var(--warn-edge);
+}
+.bg-ok-soft {
+  background-image: var(--ok-grad);
+  border-color: color-mix(in srgb, var(--ok-edge) 50%, transparent);
+  box-shadow: inset -3px 0 0 var(--ok-edge);
 }
 
 @layer base {
