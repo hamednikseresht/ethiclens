@@ -37,6 +37,41 @@ export default function Analyses() {
         <Empty>هنوز تحلیلی ثبت نشده است.</Empty>
       ) : (
         <>
+          {/* Phones: seven columns do not fit, and the delete button ended up
+              off-screen. Each row becomes a card instead. */}
+          <ul className="space-y-2 md:hidden">
+            {data.items.map(a => {
+              const s = STATUS[a.status] || { label: a.status };
+              return (
+                <li key={a.id} className="rounded-lg border border-border p-3">
+                  <div className="flex items-start gap-2">
+                    <p className="grow text-[12.5px] font-bold leading-relaxed">{a.title || '—'}</p>
+                    <button onClick={() => setTarget(a)}
+                            aria-label={`حذف «${a.title || a.id}»`}
+                            className="grid size-9 shrink-0 place-items-center rounded-full text-text-5
+                                       transition-colors hover:bg-destructive-soft hover:text-destructive">
+                      <Trash2 className="size-4" />
+                    </button>
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <Pill tone={s.tone}>{s.label}</Pill>
+                    {Boolean(a.is_public) && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft
+                                       px-1.5 py-0.5 text-[10px] font-bold text-primary">
+                        <Globe className="size-2.5" /> منتشرشده
+                      </span>
+                    )}
+                    <span className="nums text-[11px] text-text-4">{faDate(a.created_at)}</span>
+                    {a.duration_ms ? <span className="nums text-[11px] text-text-4">· {faDuration(a.duration_ms / 1000)}</span> : null}
+                  </div>
+                  <p className="ltr mt-1.5 truncate text-[11px] text-text-4">{a.email}</p>
+                  {a.model && <p className="ltr truncate text-[11px] text-text-4">{a.model}</p>}
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="hidden md:block">
           <TableWrap>
             <thead>
               <tr className="border-b border-border-strong">
@@ -84,6 +119,7 @@ export default function Analyses() {
               })}
             </tbody>
           </TableWrap>
+          </div>
 
           {data.pages > 1 && (
             <div className="mt-4 flex items-center justify-between">
