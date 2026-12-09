@@ -12,8 +12,8 @@
   --color-border-strong: hsl(var(--foreground) / 0.2);
   --color-text-2: hsl(var(--foreground) / 0.88);
   --color-text-3: hsl(var(--muted-foreground));
-  --color-text-4: hsl(var(--muted-foreground) / 0.85);
-  --color-text-5: hsl(var(--muted-foreground) / 0.7);
+  --color-text-4: hsl(var(--muted-foreground) / 0.97);
+  --color-text-5: hsl(var(--muted-foreground) / 0.95); /* lowest tier that still clears 4.5:1 on white and on bg-subtle */
   --color-primary-soft: hsl(var(--muted));
   --color-primary-hover: hsl(var(--primary) / 0.9);
   --color-accent-soft: hsl(var(--muted));

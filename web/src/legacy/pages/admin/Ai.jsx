@@ -193,7 +193,7 @@ function ProviderRow({ provider, onChanged }) {
 
           {force && (
             <div className="my-2 rounded-lg border border-warn/30 bg-warn-soft p-2.5">
-              <p className="mb-2 text-justify text-[12px] leading-loose text-warn">{force.error}</p>
+              <p className="mb-2 text-start sm:text-justify text-[12px] leading-loose text-warn">{force.error}</p>
               <Button size="sm" variant="destructive"
                       onClick={() => { setForce(null); remove(true); }}>
                 بله، حذف کن
@@ -383,7 +383,7 @@ function ModelSync({ provider, onSynced }) {
         <Button size="sm" variant="ghost" onClick={close}>بستن</Button>
       </div>
 
-      <p className="mb-2 text-justify text-[11px] leading-loose text-text-4">
+      <p className="mb-2 text-start sm:text-justify text-[11px] leading-loose text-text-4">
         {list.modelCheck
           ? 'در دسترس بودن هر مدل از خود سرویس پرسیده می‌شود و فهرست به ترتیب زمان پاسخ سرویس مرتب می‌شود. هیچ مدلی اجرا نمی‌شود و هزینه‌ای ندارد.'
           : 'این سرویس بررسی تک‌مدل را پشتیبانی نمی‌کند؛ مدلی در دسترس شمرده می‌شود که در فهرست سرویس باشد.'}

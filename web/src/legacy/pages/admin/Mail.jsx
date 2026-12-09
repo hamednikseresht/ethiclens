@@ -67,7 +67,7 @@ export default function Mail() {
                {data.mailConfigured ? 'آماده' : 'تنظیم نشده'}
              </Pill>}>
         {!data.mailConfigured && (
-          <p className="text-justify text-[12.5px] leading-loose text-text-3">
+          <p className="text-start sm:text-justify text-[12.5px] leading-loose text-text-3">
             تا وقتی ایمیل تنظیم نشود، تأیید حساب، بازیابی رمز و اطلاع‌رسانی تأیید عضویت کار نمی‌کند.
           </p>
         )}

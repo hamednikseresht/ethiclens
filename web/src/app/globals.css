@@ -105,7 +105,7 @@
     --muted-foreground: 0 0% 40%; /* darker than the template's 49%: passes 4.5:1 on white */
     --accent: 0 0% 96%;
     --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 45%; /* text on white and on bg-subtle needs 4.5:1; the template red was 3.8 */
     --destructive-foreground: 0 0% 100%;
     --border: 0 0% 0% / 0.09;
     --input: 0 0% 89.8%;

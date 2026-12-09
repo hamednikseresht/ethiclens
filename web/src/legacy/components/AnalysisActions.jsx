@@ -348,7 +348,7 @@ function PublishSheet({ analysis, onClose, onUpdated }) {
 
   return (
     <Sheet title={published ? 'مدیریت انتشار' : 'انتشار عمومی'} onClose={onClose}>
-      <p className="mb-4 text-justify text-[12.5px] leading-loose text-text-3">
+      <p className="mb-4 text-start sm:text-justify text-[12.5px] leading-loose text-text-3">
         متن دوراهی شما همان‌طور که نوشته‌اید روی صفحه عمومی دیده می‌شود. اگر جزئیات
         شناسایی‌کننده دارد، پیش از انتشار عنوان و خلاصه را طوری بنویسید که خودتان
         راضی باشید.
@@ -533,7 +533,7 @@ export function Reflection({ analysis, onUpdated }) {
           </p>
         )}
         {analysis.reflection && (
-          <p className="text-justify text-[13px] leading-loose text-text-2">{analysis.reflection}</p>
+          <p className="text-start sm:text-justify text-[13px] leading-loose text-text-2">{analysis.reflection}</p>
         )}
         <p className="mt-3 text-[11px] text-text-4">ثبت‌شده در {faDate(analysis.reflected_at)}</p>
         <Button size="sm" variant="outline" className="mt-3" onClick={() => setEditing(true)}>
@@ -549,7 +549,7 @@ export function Reflection({ analysis, onUpdated }) {
         <NotebookPen className="size-4" />
         فاز پنجم — عمل و بازنگری
       </h2>
-      <p className="mb-4 text-justify text-[12.5px] leading-loose text-text-2">
+      <p className="mb-4 text-start sm:text-justify text-[12.5px] leading-loose text-text-2">
         تحلیل بالا فقط گزینه‌ها را روشن می‌کند. آنچه واقعاً تصمیم گرفتید و بعد چه شد،
         چیزی است که هیچ مدلی نمی‌تواند بنویسد — و همان بخشی است که دفعه بعد به کارتان می‌آید.
       </p>

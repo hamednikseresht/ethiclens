@@ -38,7 +38,7 @@ class ChunkBoundary extends Component {
     return (
       <div className="mx-auto max-w-xl md:max-w-4xl px-5 py-10 text-center">
         <p className="mb-1 text-sm font-bold">این بخش بارگذاری نشد</p>
-        <p className="mb-4 text-justify text-[12.5px] leading-loose text-text-4">
+        <p className="mb-4 text-start sm:text-justify text-[12.5px] leading-loose text-text-4">
           معمولاً وقتی پیش می‌آید که نسخه تازه‌ای از برنامه منتشر شده و صفحه‌ی باز شما
           هنوز نسخه قبلی است. تازه‌کردن صفحه حلش می‌کند.
         </p>

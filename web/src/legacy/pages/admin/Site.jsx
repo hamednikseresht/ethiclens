@@ -97,7 +97,7 @@ export default function Site() {
       <Panel title="مدل پیش‌فرض">
         {!data.defaultModelValid && (
           <p className="mb-3 rounded-lg border border-destructive/30 bg-destructive-soft p-2.5
-                        text-justify text-[12px] leading-loose text-destructive">
+                        text-start sm:text-justify text-[12px] leading-loose text-destructive">
             مدل پیش‌فرض فعلی در دسترس نیست. تا وقتی مدل معتبری انتخاب نشود، هیچ تحلیلی اجرا نمی‌شود.
           </p>
         )}
