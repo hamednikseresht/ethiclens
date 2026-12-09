@@ -315,14 +315,21 @@ export async function pingModel(provider, model, timeoutMs = 45000) {
 function upstreamMessage(status, detail, provider) {
   const who = provider?.label || 'سرویس';
   let apiMsg = '';
+  let quota = false;
   try {
     const j = JSON.parse(detail);
     apiMsg = j?.detail || j?.error?.message || j?.message || '';
-    } catch { /* plain-text response */ }
+    // OpenAI (and compatible APIs) answer an empty balance with 429, the same
+    // status as a real rate limit. Telling them apart is the whole point:
+    // "try again soon" is wrong advice when the account has no credit.
+    quota = /insufficient_quota|credit_balance|billing_hard_limit|exceeded your current quota/i
+      .test(`${j?.error?.code || ''} ${j?.error?.type || ''} ${apiMsg}`);
+  } catch { /* plain-text response */ }
 
   if (status === 401 || status === 403) return `کلید API «${who}» نامعتبر یا فاقد دسترسی است.`;
   if (status === 404) return `این مدل روی «${who}» در دسترس نیست؛ شناسه مدل را بررسی کنید.`;
   if (status === 410) return `این مدل روی «${who}» بازنشسته شده است. مدل دیگری انتخاب کنید.`;
+  if (quota) return `اعتبار حساب «${who}» تمام شده است. حساب را شارژ کنید یا مدل دیگری انتخاب کنید.`;
   if (status === 429) return `محدودیت نرخ درخواست «${who}» فعال شد. کمی بعد دوباره تلاش کنید.`;
   if (status === 402) return `اعتبار حساب «${who}» کافی نیست.`;
   if (status >= 500) return `سرویس «${who}» موقتاً در دسترس نیست.`;
