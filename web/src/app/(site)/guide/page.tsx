@@ -95,10 +95,10 @@ export default async function GuidePage() {
 
       <nav aria-label="فهرست" className="bg-muted mt-12 rounded-2xl p-6">
         <h2 className="mb-3 font-bold">فهرست</h2>
-        <ol className="grid gap-2 text-sm sm:grid-cols-2">
+        <ol className="grid gap-x-4 text-sm sm:grid-cols-2">
           {toc.map(([id, t], i) => (
             <li key={id}>
-              <a href={`#${id}`} className="hover:underline">
+              <a href={`#${id}`} className="flex min-h-11 items-center hover:underline">
                 <span className="text-muted-foreground me-2">{(i + 1).toLocaleString('fa-IR')}</span>
                 {t}
               </a>
@@ -197,7 +197,7 @@ export default async function GuidePage() {
             <li key={gt.key} className="bg-card flex gap-4 rounded-2xl border p-5">
               <span
                 className="grid size-10 shrink-0 place-items-center rounded-full font-bold text-white"
-                style={{ background: x.color || 'hsl(var(--primary))' }}
+                style={{ background: `color-mix(in oklab, ${x.color || 'hsl(var(--primary))'} 72%, black)` }}
               >
                 {x.n}
               </span>
@@ -220,7 +220,30 @@ export default async function GuidePage() {
           جدول تطبیقی
         </h2>
         <p className="text-muted-foreground mb-4">مقایسه سریع لنزها بر اساس پرسش بنیادین و مهم‌ترین نقد.</p>
-        <div className="overflow-x-auto rounded-xl border">
+        <ul className="space-y-3 md:hidden">
+          {g.lenses.map((l) => {
+            const x = l.extra || {};
+            const critique = String(x.critique || '').replace(/\*/g, '').split(/[.،]/)[0].trim().slice(0, 45);
+            return (
+              <li key={l.key} className="bg-card rounded-xl border p-4 text-sm">
+                <h3 className="font-bold">{l.title.replace(/^[۰-۹\d]+\.\s*/, '')}</h3>
+                <dl className="mt-2 space-y-1.5">
+                  {[
+                    ['پرسش بنیادین', l.lead],
+                    ['چهره‌های شاخص', x.thinkers],
+                    ['نقد اصلی', critique],
+                  ].map(([k, v]) => (
+                    <div key={k}>
+                      <dt className="text-muted-foreground text-xs">{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="hidden overflow-x-auto rounded-xl border md:block">
           <table className="w-full text-sm">
             <thead className="bg-muted text-start">
               <tr>
@@ -269,7 +292,7 @@ export default async function GuidePage() {
           {g.gates.length.toLocaleString('fa-IR')} دروازه می‌گذراند و تعارض‌ها را نشان می‌دهد — نه اینکه به‌جای
           شما تصمیم بگیرد.
         </p>
-        <Button asChild size="lg">
+        <Button asChild size="lg" className="h-11">
           <Link href="/login?mode=register">شروع تحلیل</Link>
         </Button>
       </div>
