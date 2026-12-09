@@ -9,7 +9,12 @@ const API = process.env.API_ORIGIN || 'http://localhost:3000';
 const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
   async rewrites() {
-    return [{ source: '/api/:path*', destination: `${API}/api/:path*` }];
+    return [
+      { source: '/api/:path*', destination: `${API}/api/:path*` },
+      // The signed-in app is still the old SPA until a later phase.
+      { source: '/app/:path*', destination: `${API}/app/:path*` },
+      { source: '/explore', destination: `${API}/explore` },
+    ];
   },
 };
 
