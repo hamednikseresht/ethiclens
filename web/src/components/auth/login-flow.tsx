@@ -198,10 +198,12 @@ function LoginForm({ busy, setBusy, setError, onRegister, onForgot }: Shared & {
       </Button>
       <Separator />
       <div className="flex items-center justify-between text-xs">
-        <button type="button" onClick={onForgot} className="text-muted-foreground hover:text-foreground">
+        <button type="button" onClick={onForgot}
+                className="text-muted-foreground hover:text-foreground -mx-2 flex h-11 items-center px-2">
           رمزم را فراموش کرده‌ام
         </button>
-        <button type="button" onClick={onRegister} className="font-medium underline-offset-4 hover:underline">
+        <button type="button" onClick={onRegister}
+                className="-mx-2 flex h-11 items-center px-2 font-medium underline-offset-4 hover:underline">
           ساخت حساب تازه
         </button>
       </div>
@@ -311,7 +313,7 @@ function RegisterForm({
       <Button type="submit" className="w-full" disabled={busy || mismatch}>
         {busy ? 'در حال ثبت…' : 'ثبت‌نام'}
       </Button>
-      <button type="button" onClick={onLogin} className="text-muted-foreground hover:text-foreground w-full pt-1 text-xs">
+      <button type="button" onClick={onLogin} className="text-muted-foreground hover:text-foreground h-11 w-full text-xs">
         حساب دارید؟ وارد شوید
       </button>
     </form>

@@ -42,6 +42,12 @@ export default function Verify({ onSignedIn }) {
 
     (async () => {
       try {
+        // This page is outside the sign-in gate, so nothing has asked the
+        // server for a CSRF token yet. Without one the POST is refused with
+        // "invalid security token" and the link reads as invalid even though
+        // the token was never spent. /me issues the token for anonymous
+        // visitors too.
+        await api.get('/api/auth/me').catch(() => {});
         const r = await api.post('/api/auth/verify', { token });
         setResult({ state: 'ok', signedIn: r.signedIn });
         if (r.signedIn && r.user) onSignedIn?.(r.user);

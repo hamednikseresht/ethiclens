@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
   // The analysis stream is Server-Sent Events. gzip would buffer it until the
   // model finishes (nginx does the compressing in front), and the proxy's
   // default 30 s timeout would cut a long analysis off mid-sentence.
+  // Lets a second origin (127.0.0.1) load the dev bundles, so a logged-out
+  // session can be tried next to a signed-in one on localhost. Dev only.
+  allowedDevOrigins: ['127.0.0.1'],
   compress: false,
   poweredByHeader: false,
   experimental: { proxyTimeout: 5 * 60 * 1000 },
