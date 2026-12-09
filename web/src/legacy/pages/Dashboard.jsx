@@ -153,7 +153,7 @@ function Activity({ daily }) {
         {days.map(d => (
           <div key={d.key} className="flex-1 rounded-t-sm bg-primary/80"
                style={{ height: `${Math.max(3, (d.count / max) * 100)}%` }}
-               title={`${d.key}: ${fa(d.count)}`} />
+               title={`${fa(d.key)}: ${fa(d.count)}`} />
         ))}
       </div>
     </section>

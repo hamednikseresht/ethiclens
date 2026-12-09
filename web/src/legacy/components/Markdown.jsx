@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment } from 'react';
+import { fa } from '@legacy/lib/fa';
 
 /**
  * The small markdown subset the model actually emits: paragraphs, bullet and
@@ -11,6 +12,9 @@ import { Fragment } from 'react';
  * renderer is one escaping mistake away from putting model output into the
  * DOM as markup. Elements cannot do that — text stays text no matter what the
  * model writes.
+ *
+ * Digits are shown Persian, like the rest of the app. Display only: code
+ * spans and link targets keep their Latin digits so they still read back.
  */
 
 /**
@@ -30,7 +34,7 @@ function inline(text, keyBase) {
   let last = 0, m, i = 0;
 
   while ((m = pattern.exec(text)) !== null) {
-    if (m.index > last) parts.push(text.slice(last, m.index));
+    if (m.index > last) parts.push(fa(text.slice(last, m.index)));
     const token = m[0];
 
     if (token.startsWith('[')) {
@@ -42,12 +46,12 @@ function inline(text, keyBase) {
         parts.push(
           <a key={`${keyBase}-a${i++}`} href={href} className="text-primary underline"
              {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
-            {label}
+            {fa(label)}
           </a>
         );
       }
     } else if (token.startsWith('**')) {
-      parts.push(<strong key={`${keyBase}-b${i++}`} className="font-bold">{token.slice(2, -2)}</strong>);
+      parts.push(<strong key={`${keyBase}-b${i++}`} className="font-bold">{fa(token.slice(2, -2))}</strong>);
     } else if (token.startsWith('`')) {
       parts.push(
         <code key={`${keyBase}-c${i++}`} className="ltr rounded bg-muted px-1 py-0.5 text-[0.9em]">
@@ -59,13 +63,13 @@ function inline(text, keyBase) {
       // not run together when the emphasis is mid-sentence.
       const lead = token.match(/^[\s(]/)?.[0] ?? '';
       const body = token.slice(lead.length + 1, -1);
-      parts.push(<Fragment key={`${keyBase}-i${i++}`}>{lead}<em className="italic">{body}</em></Fragment>);
+      parts.push(<Fragment key={`${keyBase}-i${i++}`}>{lead}<em className="italic">{fa(body)}</em></Fragment>);
     }
     last = m.index + token.length;
   }
 
-  if (last < text.length) parts.push(text.slice(last));
-  return parts.length ? parts : text;
+  if (last < text.length) parts.push(fa(text.slice(last)));
+  return parts.length ? parts : fa(text);
 }
 
 export function Markdown({ children, className = '' }) {
@@ -97,7 +101,7 @@ export function Markdown({ children, className = '' }) {
     blocks.push(
       <Tag key={`l${n++}`}
            className={`mb-3 space-y-1.5 ps-5 leading-[1.9] last:mb-0 ${
-             list.type === 'ol' ? 'list-decimal' : 'list-disc'}`}>
+             list.type === 'ol' ? '[list-style-type:persian]' : 'list-disc'}`}>
         {list.items.map((it, k) => <li key={k}>{inline(it, `l${n}-${k}`)}</li>)}
       </Tag>
     );
