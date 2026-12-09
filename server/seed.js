@@ -39,10 +39,13 @@ const CATALOG = {
     ['o4-mini',         'o4-mini',         'استدلالی سبک', 0, 80]
   ],
   deepseek: [
+    ['deepseek-flash',    'DeepSeek Flash',    'پیش‌فرض — سریع و ارزان', 1, 5],
     ['deepseek-chat',     'DeepSeek Chat',     'ارزان — پیروی خوب از قالب', 1, 10],
     ['deepseek-reasoner', 'DeepSeek Reasoner', 'استدلالی — کندتر، برای دوراهی‌های چندلایه', 1, 20]
   ]
 };
+
+const PREFERRED_DEFAULT = 'deepseek:deepseek-flash';
 
 const sha = t => crypto.createHash('sha256').update(String(t), 'utf8').digest('hex');
 
@@ -140,11 +143,13 @@ export function seed() {
     WHERE m.enabled = 1 AND p.enabled = 1 AND p.key || ':' || m.model_id = ?`).get(current);
 
   if (!stillValid) {
-    const first = db.prepare(`
+    // Prefer DeepSeek Flash when it is usable; otherwise the first enabled model.
+    const pick = `
       SELECT p.key || ':' || m.model_id AS ref FROM models m
       JOIN providers p ON p.id = m.provider_id
-      WHERE m.enabled = 1 AND p.enabled = 1
-      ORDER BY p.sort_order, m.sort_order LIMIT 1`).get();
+      WHERE m.enabled = 1 AND p.enabled = 1`;
+    const first = db.prepare(pick + ` AND p.key || ':' || m.model_id = ?`).get(PREFERRED_DEFAULT)
+      || db.prepare(pick + ' ORDER BY p.sort_order, m.sort_order LIMIT 1').get();
     if (first) {
       setSetting('default_model', first.ref);
       console.log(`[seed] default model set to ${first.ref}.`);
