@@ -2,24 +2,17 @@
   <!--
     The product mark: eight perspectives, one decision.
 
-    An octagon for the eight lenses, drawn in a gold-to-emerald gradient (the
-    two accents of the design system) on near-black, with each vertex marked
-    in white and a single bright centre where they converge. Kept to four
-    shapes so it survives at 32px.
+    A white octagon for the eight lenses, a vertex dot on each, and a single
+    gold centre where they converge. Flat, two colors on near-black, so it
+    holds up at 32px and matches the minimal interface.
 
     Artwork sits inside a 320px circle on a 512 grid, leaving the margin
     Android's maskable crop needs.
   -->
-  <defs>
-    <linearGradient id="ring" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fbbf24"/>
-      <stop offset="1" stop-color="#10b981"/>
-    </linearGradient>
-  </defs>
   <rect width="512" height="512" fill="#09090b"/>
 
   <polygon points="256,96 369,143 416,256 369,369 256,416 143,369 96,256 143,143"
-           fill="none" stroke="url(#ring)" stroke-width="22" stroke-linejoin="round"/>
+           fill="none" stroke="#ffffff" stroke-width="20" stroke-linejoin="round"/>
 
   <g fill="#ffffff">
     <circle cx="256" cy="96" r="17"/><circle cx="369" cy="143" r="17"/>
@@ -28,6 +21,5 @@
     <circle cx="96" cy="256" r="17"/><circle cx="143" cy="143" r="17"/>
   </g>
 
-  <circle cx="256" cy="256" r="62" fill="url(#ring)"/>
-  <circle cx="256" cy="256" r="26" fill="#09090b"/>
+  <circle cx="256" cy="256" r="58" fill="#fbbf24"/>
 </svg>
