@@ -168,7 +168,7 @@ function ProviderRow({ provider, onChanged }) {
         </span>
         {!provider.api_key && <Pill tone="danger">بدون کلید</Pill>}
         <Pill tone={provider.enabled ? 'ok' : undefined}>{provider.enabled ? 'فعال' : 'خاموش'}</Pill>
-        <span className="nums whitespace-nowrap text-[10px] text-text-5">
+        <span dir="ltr" className="nums whitespace-nowrap text-[10px] text-text-5">
           {fa(provider.modelsEnabled)}/{fa(provider.models)}
         </span>
         <ChevronDown className={`size-4 shrink-0 text-text-4 transition-transform ${open ? 'rotate-180' : ''}`} />

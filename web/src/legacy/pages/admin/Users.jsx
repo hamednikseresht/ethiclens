@@ -240,7 +240,7 @@ function UserDetail({ user, tiers, onChanged }) {
 function Mini({ label, value }) {
   return (
     <div className="rounded-lg bg-subtle p-2 text-center">
-      <div className="nums text-[13px] font-bold">{value}</div>
+      <div dir="ltr" className="nums text-[13px] font-bold">{value}</div>
       <div className="mt-0.5 text-[9.5px] text-text-5">{label}</div>
     </div>
   );

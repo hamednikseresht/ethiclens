@@ -165,7 +165,7 @@ export default function Analyze({ onDone, revisitId, onRevisitLoaded }) {
             />
             <div className="flex justify-between text-[11px] text-text-5">
               <span>{tooShort ? `دست‌کم ${fa(MIN_LEN)} نویسه` : 'کافی است'}</span>
-              <span className="nums">{fa(form.dilemma.length)} / {fa(MAX_LEN)}</span>
+              <span dir="ltr" className="nums">{fa(form.dilemma.length)} / {fa(MAX_LEN)}</span>
             </div>
           </div>
 
@@ -294,7 +294,7 @@ function StepHeader({ step }) {
         <span key={n}
               className={`h-1 flex-1 rounded-full ${n <= step ? 'bg-primary' : 'bg-muted'}`} />
       ))}
-      <span className="nums shrink-0 text-[11px] font-bold text-text-4">{fa(step)} / ۲</span>
+      <span dir="ltr" className="nums shrink-0 text-[11px] font-bold text-text-4">{fa(step)} / ۲</span>
     </div>
   );
 }

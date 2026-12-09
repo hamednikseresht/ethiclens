@@ -171,7 +171,7 @@ function todayLabel(stats) {
 function Stat({ label, value }) {
   return (
     <div className="rounded-lg bg-subtle p-2.5 text-center">
-      <div className="nums text-[17px] font-bold">{value}</div>
+      <div dir="ltr" className="nums text-[17px] font-bold">{value}</div>
       <div className="mt-0.5 text-[10px] text-text-5">{label}</div>
     </div>
   );
