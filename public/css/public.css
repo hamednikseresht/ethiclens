@@ -115,7 +115,8 @@
 .cat-card-icon{font-size:1.25rem;line-height:1;flex-shrink:0}
 .cat-card-title{font-size:1rem;font-weight:800;color:var(--text)}
 .pub-head-icon{font-size:.9em;line-height:1}
-.cat-card-desc{font-size:.82rem;line-height:1.9;color:var(--text-muted);text-align:justify}
+.cat-card-desc{font-size:.82rem;line-height:1.9;color:var(--text-muted);text-align:start}
+@media (min-width:640px){.cat-card-desc{text-align:justify}}
 .cat-card-count{font-size:.74rem;font-weight:700;color:var(--primary);margin-top:.2rem}
 
 .pub-sec{font-size:1.05rem;font-weight:800;margin:0 0 1rem}
@@ -143,7 +144,8 @@
 .pub-card-sum,
 .pub-head p,
 .result-dilemma,
-.disclaimer{text-align:justify}
+.disclaimer{text-align:start}
+@media (min-width:640px){.pub-head p,.result-dilemma,.disclaimer{text-align:justify}}
 
 /* --------------------------------------------------------------------------
    Related analyses

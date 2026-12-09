@@ -5,8 +5,10 @@
 
 /* ---------------- Theme ---------------- */
 (function initTheme() {
+  // The Next front end (next-themes) stores 'system' as well as light/dark.
   const saved = localStorage.getItem('theme');
-  const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const explicit = saved === 'light' || saved === 'dark' ? saved : null;
+  const theme = explicit || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', theme);
 })();
 
