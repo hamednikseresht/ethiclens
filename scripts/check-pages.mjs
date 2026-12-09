@@ -45,12 +45,10 @@ console.log('\n── ماژول‌های /js ──');
 for (const f of fs.readdirSync(path.join(PUBLIC, 'js')).filter(f => f.endsWith('.js')).sort()) {
   check(`js/${f}`, fs.readFileSync(path.join(PUBLIC, 'js', f), 'utf8'));
 }
-check('sw.js', fs.readFileSync(path.join(PUBLIC, 'sw.js'), 'utf8'));
 
 /* ---- Inline page scripts ---- */
 console.log('\n── اسکریپت درون‌خطی صفحه‌ها ──');
 const pages = [
-  path.join(PUBLIC, 'index.html'),
   ...fs.readdirSync(path.join(PUBLIC, 'pages'))
       .filter(f => f.endsWith('.html'))
       .sort()
@@ -101,18 +99,9 @@ if (!dupes) { console.log('  ✓ هیچ شناسه تکراری‌ای نیست'
 /* ---- Service worker contract ----
  * A worker that intercepts /api ends the SSE analysis stream. One that
  * caches HTML can hand person B person A's logged-in screen. The archived
- * mobile prototype does both; public/sw.js must not. */
-console.log('\n── قرارداد سرویس‌ورکر ──');
-const sw = fs.readFileSync(path.join(PUBLIC, 'sw.js'), 'utf8');
-assert('SW هرگز /api را قطع نمی‌کند',
-  /if\s*\(\s*url\.pathname\.startsWith\(['"]\/api\/['"]\)\s*\)\s*return;/.test(sw)
-  && !/startsWith\(['"]\/api\/['"]\)\s*\)\s*\{/.test(sw));
-assert('SW پاسخ HTML را ذخیره نمی‌کند',
-  /includes\(['"]text\/html['"]\)\)\s*return;/.test(sw));
-assert('SW ناوبری را اول از شبکه می‌گیرد',
-  /request\.mode === ['"]navigate['"]/.test(sw)
-  && /fetch\(request\)\.catch/.test(sw));
-const offlineJs = fs.readFileSync(path.join(ROOT, 'client/src/lib/offline.js'), 'utf8');
+ * mobile prototype does both; the old worker is retired in web/public/sw.js. */
+console.log('\n── کش آفلاین ──');
+const offlineJs = fs.readFileSync(path.join(ROOT, 'web/src/legacy/lib/offline.js'), 'utf8');
 assert('کش آفلاین در localStorage است نه SW',
   /localStorage/.test(offlineJs)
   && !/caches\.(open|match)/.test(offlineJs));

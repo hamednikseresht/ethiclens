@@ -18,7 +18,7 @@ Two stages, both on `node:22-bookworm-slim`:
 | Stage | Does |
 |---|---|
 | `builder` | installs every dependency, compiles `better-sqlite3`, builds the Vite bundle, then prunes to production packages |
-| `runtime` | copies the pruned `node_modules`, the built `client-dist` and the server source |
+| `runtime` | copies the pruned `node_modules`, the built Next app (`web/`) and the server source |
 
 Both stages use the same Debian base on purpose. `better-sqlite3` publishes no
 prebuilt binaries, so it is compiled during the build, and a `.node` file

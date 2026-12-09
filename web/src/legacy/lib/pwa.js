@@ -20,35 +20,13 @@
  */
 
 export function registerServiceWorker() {
+  // No worker any more: the old one cached a bundle that no longer exists.
+  // Visiting /sw.js lets the retiring worker replace itself on installed
+  // copies; nothing new is registered.
   if (!('serviceWorker' in navigator)) return;
-  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
-
-  const register = () => {
-    navigator.serviceWorker.register('/sw.js', { scope: '/app/' })
-      .then(retireOldScope)
-      .catch(err => console.warn('[pwa] registration failed:', err.message));
-  };
-
-  /**
-   * Anyone who used the app before it moved to the root still has a worker
-   * registered at /v2/. Registering a new scope does not replace it, and it
-   * would go on answering for that path — which now only exists to redirect.
-   * Unregistering it is the only way it leaves.
-   */
-  const retireOldScope = async () => {
-    try {
-      for (const reg of await navigator.serviceWorker.getRegistrations()) {
-        if (!reg.scope.endsWith('/app/')) await reg.unregister();
-      }
-    } catch { /* nothing here is worth breaking startup over */ }
-  };
-
-  // Waiting on `load` unconditionally would mean never registering at all in
-  // the cases where it has already fired by the time this module runs — a
-  // restore from the back/forward cache, or a hot reload in development. The
-  // listener only helps while the document is still loading.
-  if (document.readyState === 'complete') register();
-  else window.addEventListener('load', register, { once: true });
+  navigator.serviceWorker.getRegistrations()
+    .then(regs => { for (const r of regs) r.update().catch(() => {}); })
+    .catch(() => {});
 }
 
 /**

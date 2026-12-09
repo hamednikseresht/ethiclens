@@ -107,8 +107,8 @@ cd /opt/ethiclens && sudo -u ethiclens npm ci && sudo -u ethiclens npm run build
 > app with no error anywhere. A build that fails here stops the script and
 > says so.
 >
-> The build goes to `client-dist.next` and only replaces the live bundle on
-> success, so a failure partway through does not destroy the running version.
+> The Next build runs before the service restarts, so a failed build stops the
+> script and the running version keeps serving.
 
 > **If `npm ci` says `package-lock.json` is missing**, the step above was
 > incomplete and the files were not fully copied. Check with

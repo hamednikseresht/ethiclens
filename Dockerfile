@@ -7,7 +7,7 @@
 # .node file built against glibc will not load on a musl runtime. Building on
 # bookworm and running on bookworm keeps the two in step.
 #
-# The frontend is built in the image rather than committed to the repository.
+# The Next frontend is built in the image rather than committed to the repository.
 # A committed bundle drifts silently — someone pushes source without
 # rebuilding and the site serves the old app with no error anywhere — whereas
 # a build that fails here fails the image.
@@ -28,13 +28,20 @@ WORKDIR /app
 # Copied on their own so this layer is reused whenever only source changed.
 COPY package.json package-lock.json ./
 
-# The full install, not --omit=dev: Vite and its plugins live in
-# devDependencies and the bundle has to be built here.
 RUN npm ci --no-audit --no-fund
+
+# The Next app has its own dependencies; installed from its own lockfile so
+# this layer is reused when only server code changed.
+COPY web/package.json web/package-lock.json ./web/
+RUN npm --prefix web ci --no-audit --no-fund
 
 COPY . .
 
-RUN npm run build
+# Next bakes its rewrite destinations in at build time, so the internal
+# address of the API process (scripts/start.mjs runs it on 3100) has to be
+# set here, not just at runtime.
+ENV API_ORIGIN=http://127.0.0.1:3100
+RUN npm --prefix web run build
 
 # Drops the build toolchain's packages but keeps the compiled better-sqlite3
 # binary, so the runtime stage copies a tree that is production-only and
@@ -63,7 +70,7 @@ WORKDIR /app
 # application never writes inside /app — only to DB_PATH — so the code is
 # owned by root and readable, and only the data volume is writable.
 COPY --from=builder --chown=root:root /app/node_modules ./node_modules
-COPY --from=builder --chown=root:root /app/client-dist ./client-dist
+COPY --from=builder --chown=root:root /app/web ./web
 COPY --chown=root:root package.json ./
 COPY --chown=root:root server ./server
 COPY --chown=root:root public ./public
@@ -92,4 +99,6 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
 # Not `npm start`: npm sits between the init process and node, and forwards
 # neither SIGTERM cleanly, so a stop waits for the timeout and then kills.
 # Exec'ing node directly makes it PID 1 and lets its own shutdown handler run.
-CMD ["node", "server/index.js"]
+# scripts/start.mjs runs Express (API + SEO pages, internal port 3100) and Next
+# (the public front door, PORT) and stops both if either exits.
+CMD ["node", "scripts/start.mjs"]

@@ -118,8 +118,8 @@ say "Installing dependencies"
 
 [ -f package-lock.json ] || die "package-lock.json is missing - the files were copied incompletely."
 
-# The full install, not --omit=dev: the frontend is a Vite bundle that has to
-# be compiled here, and its toolchain lives in devDependencies.
+# The Next frontend (web/) is compiled here and installs its own dependencies
+# as part of `npm run build`.
 #
 # Building on the server rather than committing the bundle is a deliberate
 # trade. A committed bundle can silently fall out of step with the source —
@@ -131,12 +131,13 @@ ok "installed"
 
 say "Building the frontend"
 
-# vite builds into client-dist.next and the swap only happens on success, so a
-# failed build leaves the running app untouched instead of deleting it.
-if sudo -u "$APP_USER" npm run build; then
+# Next bakes the API process's internal address into its rewrites at build
+# time; scripts/start.mjs runs Express there. A failed build exits before the
+# restart below, so the running app is left untouched.
+if sudo -u "$APP_USER" env API_ORIGIN=http://127.0.0.1:3100 npm run build; then
   ok "built"
 else
-  die "the frontend build failed - the previous bundle is untouched and still being served."
+  die "the frontend build failed - the previous build is still being served."
 fi
 
 # ---------------------------------------------------------------------------

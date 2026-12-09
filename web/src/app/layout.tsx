@@ -5,6 +5,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'دیدگاه اخلاق', template: '%s | دیدگاه اخلاق' },
+  manifest: '/manifest.webmanifest',
   description:
     'تحلیل یک دوراهی اخلاقی از منظر هشت مکتب فلسفه اخلاق و رسیدن به یک تصمیم قابل دفاع.',
 };

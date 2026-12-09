@@ -10,7 +10,7 @@ User=ethiclens
 Group=ethiclens
 WorkingDirectory=/opt/ethiclens
 EnvironmentFile=/opt/ethiclens/.env
-ExecStart=/usr/bin/node server/index.js
+ExecStart=/usr/bin/node scripts/start.mjs
 
 Restart=always
 RestartSec=5

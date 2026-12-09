@@ -5,9 +5,8 @@
 !.env.example
 
 node_modules
-client-dist
-client-dist.next
-client-dist.prev
+web/.next
+web/node_modules
 
 # The live database and its backups. Copying these in would bake someone's
 # data into the image and then be shadowed by the volume anyway.

@@ -73,20 +73,18 @@ crawler handed an empty div indexes an empty div.
 ```bash
 npm install
 cp .env.example .env      # fill in SESSION_SECRET and a provider key
-npm start
+npm run build             # installs and builds the Next app in web/
+npm start                 # Express on :3100 (internal) + Next on :3000
 ```
 
 Then <http://localhost:3000>. The first admin account is created from
 `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 
-The frontend is built into `client-dist/`:
-
-```bash
-npm run build
-```
-
-Vite builds into `client-dist.next` and the swap only happens on success, so a
-failed build leaves the running bundle untouched.
+The UI is a Next.js app in `web/` and is the public front door. Express keeps
+the API, sessions, SQLite and the server-rendered pages meant for search
+engines (`/explore`, `/analysis`, `/category`, `robots.txt`, `sitemap.xml`);
+Next proxies those to it. For development run `npm run dev:api` (Express,
+port 3000) and `npm run dev:web` (Next, port 3001, proxying to 3000).
 
 ### Tests
 
@@ -162,15 +160,12 @@ server/
     export-html.js      the standalone HTML/print document
     categories.js       category shelves and tags
     seo.js              meta tags, JSON-LD, slugs, nonce injection
-client/
-  index.html            the app shell
-  src/                  React app: pages, components, lib
-public/
-  index.html            landing page
-  pages/                guide, about, 404
-  css/ js/              design system and the shared core for those pages
+web/                    Next.js app: public pages, login, /app and /app/admin
+  src/app/              routes; src/components/ the UI kit; src/legacy/ ported app screens
+public/                 assets for Express's server-rendered pages only
+  pages/                legacy page templates still read by the public router
+  css/ js/              stylesheets and scripts for those pages
   icons/ fonts/         product mark, PWA icons, Shabnam
-  sw.js manifest.webmanifest
 design/                 pointer only — mockups live under docs/archive/
 docs/archive/           historical mobile PWA prototypes; not served
 deploy/                 systemd units, nginx, backup and update scripts, guides

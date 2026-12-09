@@ -21,8 +21,6 @@ import { withNonce } from './services/seo.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
-// The built React app. Outside public/ so nothing in it has a second address.
-const CLIENT = path.join(ROOT, 'client-dist');
 
 seed();
 
@@ -150,40 +148,13 @@ function cacheHeaders(res, filePath) {
 const noCache = (res) => res.setHeader('Cache-Control', 'no-cache');
 
 /**
- * Anything still bookmarked under /v2 — including an app installed before the
- * move, whose start_url was /v2/ — lands on the same path at the root.
- *
- * Before the static handler, because a previous build may still be sitting in
- * public/v2 on a server that has not been cleaned, and it would otherwise be
- * served instead of redirected.
- */
-app.get(/^\/v2(\/.*)?$/, (req, res) => {
-  const rest = req.originalUrl.slice('/v2'.length);
-  // Into the app, not the root — /v2 was the application, and the root is the
-  // homepage now. Sending it to / would land people on marketing copy when
-  // they asked for the screen they had bookmarked.
-  res.redirect(301, '/app' + (rest === '/' ? '' : rest));
-});
-
-/**
- * The bundle's hashed assets.
- *
- * Vite writes a content hash into every filename, so a given URL can never
- * mean a different file — a year, never revalidated. They are mounted from
- * client-dist rather than public/ so each one has exactly one address.
- */
-app.use('/app/assets', express.static(path.join(CLIENT, 'assets'), {
-  index: false,
-  immutable: process.env.NODE_ENV === 'production',
-  maxAge: process.env.NODE_ENV === 'production' ? '365d' : 0
-}));
-
-/**
- * Everything else that is a real file: fonts, icons, the stylesheets and
- * scripts the server-rendered pages still use, the manifest and the worker.
- *
- * index:false matters now — without it this would answer / with the old
- * public/index.html and the application would never be reached.
+ * The UI lives in the Next app (web/), which is the public front door and
+ * proxies to this server for /api and the pages below. Redirects for moved
+ * addresses are in web/next.config.ts. This process answers only:
+ *   - /api/*
+ *   - the server-rendered, indexable pages (explore, analysis, category)
+ *   - robots.txt, sitemap.xml, assetlinks.json
+ * and serves the stylesheets, scripts, fonts and icons those pages use.
  */
 app.use(express.static(PUBLIC, {
   index: false,
@@ -192,81 +163,6 @@ app.use(express.static(PUBLIC, {
     ? cacheHeaders
     : (res) => res.setHeader('Cache-Control', 'no-store')
 }));
-
-// Ships with the bundle, so it is not under public/ — but the worker asks for
-// it by an absolute path, so it needs one here.
-app.get('/app/offline.html', (_req, res) => {
-  noCache(res);
-  res.sendFile(path.join(CLIENT, 'offline.html'));
-});
-
-/**
- * Addresses that moved, kept working.
- *
- * Two rounds of renaming produced these: the app went to the root and back
- * out to /app, and the public pages went to single letters and back to names
- * that say what they are. Every one of them has been live at some point, so
- * every one of them redirects rather than 404s.
- */
-const MOVED = {
-  '/intro': '/',              // the landing page is the root again
-  '/g': '/guide',             // single letters, briefly
-  '/p': '/explore',
-  // Screens the application owns, at the addresses the old product used.
-  '/login': '/app/login',
-  '/history': '/app/history',
-  '/dashboard': '/app/dashboard',
-  '/settings': '/app/settings',
-  '/admin': '/app/admin',
-  '/verify': '/app/verify'
-};
-
-for (const [from, to] of Object.entries(MOVED)) {
-  app.get(from, (req, res) => res.redirect(301, to + (req.url.slice(from.length) || '')));
-}
-
-// Prefixes, where the rest of the path is carried across.
-for (const [from, to] of [['/a', '/analysis'], ['/c', '/category']]) {
-  app.get(new RegExp(`^\\${from}/(.+)`), (req, res) =>
-    res.redirect(301, `${to}/${req.params[0]}`));
-}
-
-// Anything under the old admin or verify addresses, and the app's own
-// sub-paths, follow their parent.
-app.get(/^\/(admin|history|settings|dashboard)\/(.*)$/, (req, res) =>
-  res.redirect(301, `/app/${req.params[0]}/${req.params[1]}`));
-
-/**
- * Everything under /app is the application.
- *
- * The React app routes in the browser, so /app/history exists only once its
- * JavaScript is running — a reload or a shared link has to be answered with
- * the shell or it lands on the 404 page. That is the classic single-page-app
- * deployment bug and it only shows up after someone refreshes.
- *
- * One prefix rather than a list of routes. While the app owned the root, the
- * two had to be enumerated and kept in step — a route added to the router and
- * not to the list worked when clicked and 404'd when reloaded. Giving the app
- * a prefix of its own removes the coupling: anything the router adds is
- * already covered, and everything outside it still reaches a real 404.
- */
-function isAppRoute(pathname) {
-  // A missing bundle file must fail as a 404. Without this it reaches the
-  // fallback and comes back as HTML, which the browser then refuses as a
-  // script — a blank page whose only clue is a MIME-type error.
-  if (pathname.startsWith('/app/assets/')) return false;
-  return pathname === '/app' || pathname.startsWith('/app/');
-}
-
-app.get('*', (req, res, next) => {
-  if (!isAppRoute(req.path)) return next();
-  const shell = path.join(CLIENT, 'index.html');
-  if (!fs.existsSync(shell)) return next();
-  // sendFile does not run the static middleware's header hook, so the shell
-  // would otherwise go out with no policy at all and be heuristically cached.
-  noCache(res);
-  res.sendFile(shell);
-});
 
 // Read rather than sendFile: this page boots from an inline script, which
 // needs the request's nonce stamped into it or it will not run.
