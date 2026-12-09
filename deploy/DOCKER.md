@@ -4,8 +4,9 @@ An alternative to [`DEPLOY.md`](DEPLOY.md). Same application, same database,
 same nginx in front — only the way the process is installed and updated
 changes.
 
-The container publishes on `127.0.0.1:3000`, exactly where the systemd service
-listened, so **the host's nginx, the Cloudflare origin certificate and the
+The container runs two processes (`scripts/start.mjs`): Next on port 3000, the
+public front door, and Express on an internal port 3100. Only 3000 is published,
+on `127.0.0.1:3000`, exactly where the systemd service listened, so **the host's nginx, the Cloudflare origin certificate and the
 firewall rules keep working untouched**. Moving to Docker is a swap of the
 process manager, not of the architecture.
 
@@ -17,7 +18,7 @@ Two stages, both on `node:22-bookworm-slim`:
 
 | Stage | Does |
 |---|---|
-| `builder` | installs every dependency, compiles `better-sqlite3`, builds the Vite bundle, then prunes to production packages |
+| `builder` | installs every dependency, compiles `better-sqlite3`, builds the Next app (`web/`, with `API_ORIGIN` set to the internal API address), then prunes the root packages to production |
 | `runtime` | copies the pruned `node_modules`, the built Next app (`web/`) and the server source |
 
 Both stages use the same Debian base on purpose. `better-sqlite3` publishes no

@@ -2,7 +2,7 @@
 
 A Trusted Web Activity is Chrome rendering this site inside an Android app,
 with no URL bar. It is not a rewrite and not a WebView: the same PWA runs, the
-same service worker caches, and a deploy of the website updates the app
+same site runs, and a deploy of the website updates the app
 without going through review. Only the store listing and the wrapper itself
 need Play.
 
@@ -22,10 +22,10 @@ Verified against the running site — no work needed on any of these:
 | `name`, `short_name`, `id` | set |
 | `start_url` `/app/`, `scope` `/` | set — the whole domain opens in the app |
 | `display: standalone` | set |
-| `theme_color`, `background_color` | `#f5f5f4` — this is also the splash screen |
+| `theme_color`, `background_color` | `#09090b` — this is also the splash screen |
 | 512×512 icon | `/icons/icon-512.png` |
 | maskable icons 192 and 512 | present — Android needs maskable for the launcher |
-| Service worker | `/sw.js`, scope `/app/` |
+| Service worker | none — `/sw.js` only retires the old one on installed copies; the app is online-first |
 | `orientation: portrait` | set |
 | Shortcuts | two, and they become long-press shortcuts on the launcher icon |
 

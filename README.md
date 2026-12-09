@@ -53,18 +53,34 @@ five-phase process, each cited to a primary source.
 
 | Layer | Choice | Why |
 |---|---|---|
-| Server | Node.js + Express | no build step of its own |
+| Front door | Next.js 16 (App Router) + Tailwind v4 + Radix | `web/`; serves every page and proxies `/api` |
+| API | Node.js + Express | sessions, SQLite, SSE streaming, no build step |
 | Database | SQLite (`better-sqlite3`, WAL) | one file; simple to deploy and back up |
 | Session | `express-session` + SQLite store | HttpOnly cookie, survives a restart |
 | Passwords | `bcryptjs` | no native dependency |
-| App UI | React 19 + Vite + Tailwind v4 + Radix | mounted at `/app` |
-| Public pages | server-rendered HTML | crawlable in the first response |
+| Public pages | Next (landing, guide, login) + Express-rendered `/explore`, `/analysis`, `/category` | crawlable in the first response |
 | Model | any OpenAI-compatible API | streamed over SSE |
 
-The site is deliberately two halves. Everything behind a sign-in is the React
-bundle under `/app`. Everything a search engine should read — the landing page,
-the encyclopedia, the published analyses — is rendered on the server, because a
-crawler handed an empty div indexes an empty div.
+Two processes, one address. Next listens on `PORT` (3000) and is the only
+thing the outside world talks to. Express runs beside it on an internal port
+(`API_PORT`, default 3100) and owns the API, sessions, SQLite and the
+server-rendered pages meant for search engines. Next proxies `/api`, `/explore`,
+`/analysis`, `/category`, `robots.txt`, `sitemap.xml` and `assetlinks.json` to
+it, so cookies and CSRF stay same-origin. Everything behind a sign-in is under
+`/app`, including the admin panel at `/app/admin`.
+
+`npm start` runs both (`scripts/start.mjs`).
+
+### Design
+
+Neutral black-and-white tokens, Shabnam (self-hosted) for Persian, right-to-left
+throughout and a dark mode. Status colors are flat and quiet: a pale tint, a
+hairline border and dark text — gold for warnings, emerald for passes. The logo
+is a white octagon (one vertex per lens) with a single gold centre on
+near-black. The waiting screen animates its quotations: words rise in, a rule
+in the lens's color draws, and a bar counts to the next one; all of it stops
+under `prefers-reduced-motion`. The design notes live in
+`design-system/ethiclens/MASTER.md`.
 
 ---
 
@@ -85,6 +101,12 @@ the API, sessions, SQLite and the server-rendered pages meant for search
 engines (`/explore`, `/analysis`, `/category`, `robots.txt`, `sitemap.xml`);
 Next proxies those to it. For development run `npm run dev:api` (Express,
 port 3000) and `npm run dev:web` (Next, port 3001, proxying to 3000).
+
+**No C++ toolchain?** `better-sqlite3` publishes no prebuilt binaries. On a
+machine where it cannot compile (for example Windows without Visual Studio),
+`npm install --ignore-scripts` works and the server falls back to Node's
+built-in `node:sqlite` (Node 22.5+, logged as `[db] better-sqlite3
+unavailable`). Production images always compile `better-sqlite3`.
 
 ### Tests
 
@@ -119,7 +141,9 @@ call, so it is not part of `npm test`. The fixture suite above is.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PORT` | `3000` | server port |
+| `PORT` | `3000` | public port (Next); Express listens on `API_PORT` |
+| `API_PORT` | `3100` | internal Express port used by `npm start` |
+| `API_ORIGIN` | `http://localhost:3000` in dev, `http://127.0.0.1:3100` in production builds | where Next proxies `/api`; **baked in at build time** |
 | `NODE_ENV` | — | `production` enables real cache headers |
 | `SESSION_SECRET` | — | **required in production.** `openssl rand -hex 32` |
 | `DB_PATH` | `./data/ethiclens.db` | database file |
@@ -285,7 +309,9 @@ the slug, so republishing does not break the link.
 
 - bcrypt passwords; session in an `HttpOnly` + `SameSite=Lax` cookie
 - CSRF double-submit on every mutating route
-- A strict CSP with a per-request nonce — no `unsafe-inline` for scripts
+- A strict CSP with a per-request nonce on the Express-rendered pages. The
+  Next pages currently send only `nosniff`, `Referrer-Policy` and
+  `X-Frame-Options`; a nonce-based CSP for them is still to do
 - API keys stay server-side and are masked in admin responses
 - The settings response is allow-listed so no sensitive value leaks
 - Rate limits on sign-in and registration; a daily analysis quota per user

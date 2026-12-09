@@ -1,41 +1,65 @@
 # EthicLens — design system
 
-Source: Kinto Figma (`Kinto.fig`, pages Cover / Pages / Colors / Typography) interpreted for EthicLens. Stack: React 19, Vite, Tailwind v4, Radix, CVA, Lucide (shadcn shape).
+The current system, applied in `web/`. Stack: Next.js 16, React 19, Tailwind v4
+(`@theme`, hsl variable tokens), Radix, class-variance-authority, lucide-react,
+next-themes. Template: Streamline (shadcnblocks), neutral palette only.
 
-## Verified matches (from the file, not the marketing page)
+## Principles
 
-| Token | Figma | Applied as |
-|---|---|---|
-| Page paper | Home canvas fill `#F4F3EE` | `--bg` |
-| Cream wash | Shadcn Colors `secondary` `#F8F4E7` | `--bg-muted`, `--primary-soft` |
-| Warm inset | Home fill `#EDE9DF` | `--bg-sunken` |
-| Gold highlight | Home text fill `#AD7A3B` (49 uses) | `--accent` on display `.hl` only |
-| Soft gold | Home `#D9B951` | dark `--accent` |
-| Ink CTA | Shadcn Colors `primary` `#18181B`; Home buttons 36–40px ink pills | `--primary`; buttons stay 44px for touch |
-| Foreground | Home `#09090B` | `--text` |
-| Cards | `card` → white | `--bg-raised` |
-| Type | DM Serif Display 400 + DM Sans | **Shabnam stays** — no Google Fonts, CSP, Persian coverage |
-
-## Deliberate overrides
-
-- **Typeface stays Shabnam.** Kinto’s DM Serif Display / Inter / Geist have no Persian coverage, are blocked by CSP, and would be a CDN round-trip.
-- **Do not copy Kinto source or copy.** Visual language only: cream paper, gold on large words, ink pills, floating cards.
-- **Four primary tabs are unchanged.** Visual chrome only — pill header, floating mobile dock, same four destinations.
-- **Gold is display-only.** `#AD7A3B` on `#F4F3EE` is ~3.3:1 — large text, not body.
+- **Minimal and flat.** No gradients, no heavy edges, no decorative shadows.
+  Hairline borders, generous space, one accent at a time.
+- **Right-to-left first.** `<html lang="fa" dir="rtl">`; layout uses logical
+  properties (`ps-`, `border-s-`, `text-start`).
+- **Shabnam stays.** Self-hosted, four weights. Inter and the template's other
+  fonts have no Persian coverage. Body line-height 1.7.
+- **Dark mode** via `.dark` class (next-themes), system by default.
 
 ## Tokens
 
-Light: background `#F4F3EE`, card `#FFFFFF`, foreground `#09090B`, muted `#F8F4E7`, border `#E4E4E7`, primary `#18181B`, on-primary `#FAFAFA`, accent `#AD7A3B`, radius `1rem`.
+Light: background `0 0% 100%`, foreground `240 10% 4%`, primary = foreground,
+muted/secondary/accent `0 0% 96%`, border `0 0% 0% / .09`,
+muted-foreground `0 0% 40%` (4.5:1 on white — darker than the template's 49%).
+Radii: `0.5rem` base, buttons and fields `rounded-lg`.
 
-Dark: background `#161412`, card `#221E1A`, foreground `#F4F3EE`, primary `#F4F3EE`, accent `#D9B951`.
+Status colors (flat: pale tint + hairline border + dark text)
 
-School colours stay on `server/services/schools.js` and are not used as brand CTAs.
+| | Text | Fill | Border | Dark text / fill / border |
+|---|---|---|---|---|
+| Warning (gold) | `#854d0e` | `#fefce8` | `#fde68a` | `#fde68a` / `#1c1807` / `#4d3d0a` |
+| OK (emerald) | `#166534` | `#f0fdf4` | `#bbf7d0` | `#86efac` / `#07190e` / `#14532d` |
 
-## Anti-patterns (do not reintroduce)
+`.bg-warn-soft` / `.bg-ok-soft` apply the border; there is no gradient or edge
+shadow. Lens colors live in `app-theme.css` (`--color-school-*`) and are used
+as small accents (chips, the quote rule), never as large fills or CTAs.
 
-- Gradient text, gradient CTA bands, inverted ink CTA slabs, card `translateY` hover
-- Letter-mark “EL” squares
-- Emoji as navigation or lens icons
-- `font-weight: 900` on UI chrome
-- Blue `--primary` / `--primary-soft` pills
-- Outfit / Inter / Work Sans / DM Serif / Google Fonts
+## Logo
+
+White octagon (eight lenses), a white dot on every vertex, one solid gold
+(`#fbbf24`) centre, on near-black `#09090b`. Source: `public/icons/mark.svg`
+(and the square `mark-maskable.svg`); PNGs are generated with
+`node scripts/build-icons.mjs` and copied to `web/public/icons`.
+Manifest `theme_color` / `background_color`: `#09090b`.
+
+## Motion
+
+- Interactions 150–200 ms; transform and opacity only.
+- **Quote stage** (waiting screen, `QuoteStage.jsx`): words rise in on a stagger
+  (blur → sharp), a lens-colored rule draws, the author slides in, the old
+  quote blurs out upward, and a thin bar counts the 9 s to the next quote.
+- Everything honours `prefers-reduced-motion` (quotes simply swap).
+
+## Components
+
+`web/src/components/ui/*` (button, card, input, label, textarea, checkbox,
+switch with RTL fix, tabs, accordion, alert, badge, separator),
+`layout/navbar`, `layout/footer`, `theme-toggle`, `markdown`, `prose`.
+Signed-in and admin screens are ported components in `web/src/legacy/` styled
+through the same tokens; they are restyled, not re-laid-out.
+
+## Anti-patterns
+
+- Gradients, glow, colored shadows, inset edge bars on callouts
+- Cream/gold paper palette (the previous system) and blue primary
+- Emoji as navigation or lens icons (the guide's database text still contains some)
+- Google Fonts or any CDN font
+- Large text in lens colors; gold or green as body text

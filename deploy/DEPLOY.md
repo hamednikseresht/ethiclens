@@ -7,6 +7,13 @@ Cloudflare, with an Origin certificate and Full (strict) mode.
 > [Updating](#updating) — it is one command:
 > `sudo bash /opt/ethiclens/deploy/update.sh`
 
+> **How it runs:** one service starts two processes — Next on port 3000 (the
+> public front door nginx talks to) and Express on an internal port 3100.
+> `npm run build` installs and builds the Next app; `update.sh` sets
+> `API_ORIGIN=http://127.0.0.1:3100` for that build, because Next bakes the
+> address in. nginx proxies `/_next/static/` (hashed, cached for a year) and
+> everything else to port 3000.
+
 ---
 
 ## 1. Prerequisites
